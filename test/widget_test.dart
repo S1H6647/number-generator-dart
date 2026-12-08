@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:number_generator/main.dart';
+import 'package:number_generator/app.dart';
+import 'package:number_generator/widgets/my_container.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('tapping a tick pick generates a new number', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final container = find.byType(MyContainer).first;
+    final seen = <String>{};
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    for (var i = 0; i < 10; i++) {
+      seen.add(
+        tester.widget<Text>(find.descendant(of: container, matching: find.byType(Text))).data!,
+      );
+      await tester.tap(find.byIcon(Icons.check).first);
+      // wait out the 600ms feedback flash before the next round
+      await tester.pump(const Duration(milliseconds: 700));
+    }
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(seen.length, greaterThan(1));
   });
 }
