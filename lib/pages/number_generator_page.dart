@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:number_generator/widgets/my_container.dart';
-import 'package:number_generator/widgets/my_iconbutton.dart';
-import 'package:number_generator/widgets/my_richtext.dart';
+import 'package:number_generator/widgets/my_button_widget.dart';
+// import 'package:number_generator/widgets/my_iconbutton.dart';
+import 'package:number_generator/widgets/my_richtext_widget.dart';
 
 class NumberGeneratorPage extends StatefulWidget {
   const NumberGeneratorPage({super.key});
@@ -73,13 +73,14 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
       } else {
         _incorrect++;
       }
-      if (_correct >= 5) {
-        _result = "You won!";
-      } else if (_incorrect >= 5) {
-        _result = "You lost!";
-      }
     });
-    if (_result.isEmpty) generateRandomNumber();
+    if (_correct >= 5 || _incorrect >= 5) {
+      final text = _correct >= 5 ? "You won!" : "You lose!";
+      reset();
+      setState(() => _result = text);
+    } else {
+      generateRandomNumber();
+    }
   }
 
   void reset() {
@@ -119,28 +120,19 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                 Row(
                   mainAxisAlignment: .spaceEvenly,
                   children: [
-                    MyContainer(
+                    MyButton(
                       height: 180,
                       weight: 180,
                       text: firstNumController.text,
-                      onTap: () => generateRandomNumber(),
+                      onTap: () => choose(true),
                     ),
 
-                    MyContainer(
+                    MyButton(
                       height: 180,
                       weight: 180,
                       text: secondNumController.text,
-                      onTap: () => generateRandomNumber(),
+                      onTap: () => choose(false),
                     ),
-                  ],
-                ),
-
-                Row(
-                  mainAxisAlignment: .spaceAround,
-                  children: [
-                    MyIconbutton(isFirst: true, fn: choose),
-
-                    MyIconbutton(isFirst: false, fn: choose),
                   ],
                 ),
               ],
@@ -171,7 +163,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                   style: bigTextStyle.copyWith(
                     color: _result == "You won!"
                         ? Colors.green[900]
-                        : _result == "You lost!"
+                        : _result == "You lose!"
                         ? Colors.red[900]
                         : Colors.black,
                   ),

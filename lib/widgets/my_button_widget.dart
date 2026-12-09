@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-class MyContainer extends StatelessWidget {
-  const MyContainer({
+class MyButton extends StatelessWidget {
+  const MyButton({
     super.key,
     required this.height,
     required this.weight,
     this.borderWidth = 2,
     this.borderColor = Colors.indigo,
     this.borderRadius = 8,
-    this.fillColor = Colors.white,
+    this.fillColor = const Color.fromARGB(255, 182, 222, 254),
     required this.text,
     this.onTap,
   });
@@ -24,9 +24,16 @@ class MyContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: .circular(borderRadius),
+    return ElevatedButton(
+      onPressed: onTap,
+      style: ElevatedButton.styleFrom(
+        padding: EdgeInsets.zero,
+        backgroundColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+      ),
       child: Container(
         height: height,
         width: weight,
